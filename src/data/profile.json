@@ -1,0 +1,47 @@
+{
+  "_note": "Seeded by hand from a public LinkedIn profile. Replace with your export: npm run convert -- ./linkedin-export",
+  "firstName": "Mark",
+  "lastName": "Roche",
+  "headline": "Senior Specialist, Support Operations at Shopify",
+  "summary": "At Shopify I work with Support, Product and Engineering on AI implementation",
+  "location": "County Cork, Ireland",
+  "linkedin": "https://www.linkedin.com/in/mark-gerard-roche/",
+  "followers": 1156,
+  "connections": 500,
+  "positions": [
+    {
+      "company": "Shopify",
+      "title": "Senior Specialist, Support Operations",
+      "start": "2021-09",
+      "end": null,
+      "location": "Cork, Ireland"
+    }
+  ],
+  "priorRoles": 12,
+  "placesWorked": [
+    "Cork",
+    "Chengdu",
+    "Manila",
+    "Tipperary"
+  ],
+  "education": [
+    {
+      "school": "University College Cork",
+      "degree": "BA History, 2.1 Hons",
+      "start": "2009",
+      "end": "2012"
+    }
+  ],
+  "skills": [
+    "Support Operations",
+    "AI Implementation",
+    "Merchant Research",
+    "BigQuery",
+    "Data Analysis",
+    "Zendesk",
+    "Process Mapping",
+    "Incident Review",
+    "Technical Writing"
+  ],
+  "endorsements": 0
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Pet</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --fg: #e8e6df;
+        --dim: #8a877f;
+      }
+      html, body { margin: 0; height: 100%; background: #0b0b0c; overflow: hidden; }
+      body {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        color: var(--fg);
+        -webkit-font-smoothing: antialiased;
+      }
+      #app { position: fixed; inset: 0; }
+      canvas { display: block; }
+      .hud {
+        position: fixed; left: 24px; right: 24px; bottom: 20px;
+        display: flex; justify-content: space-between; align-items: flex-end;
+        pointer-events: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--dim);
+      }
+      .hud .title { color: var(--fg); font-size: 13px; }
+      .hud .keys span { display: inline-block; margin-right: 14px; }
+      .hud kbd {
+        display: inline-block; min-width: 14px; text-align: center;
+        padding: 1px 5px; border: 1px solid #3a3a3c; border-radius: 4px;
+        color: var(--fg); background: #141416; font: inherit;
+      }
+      .hud .actions { pointer-events: auto; }
+      .hud .credit { color: #5a5852; font-size: 10px; letter-spacing: 0.06em; text-transform: none; }
+      #inspect {
+        position: fixed; left: 0; top: 0; max-width: 300px; pointer-events: none; z-index: 5;
+        background: rgba(14, 14, 16, 0.92); border: 1px solid #2c2c2e; border-radius: 6px;
+        padding: 10px 12px; opacity: 0; transition: opacity 0.12s ease; font-size: 12px; line-height: 1.45;
+        color: var(--fg); backdrop-filter: blur(6px);
+      }
+      #inspect.on { opacity: 1; }
+      #inspect .t { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9fd0b5; margin-bottom: 4px; }
+      #inspect .b { color: #cfcdc6; text-transform: none; letter-spacing: 0; }
+      body.inspecting canvas { cursor: help !important; }
+      .hud button {
+        all: unset; cursor: pointer; margin-left: 14px; color: var(--dim);
+        border-bottom: 1px solid #2c2c2e; padding-bottom: 1px;
+      }
+      .hud button:hover { color: var(--fg); }
+      .lil-gui {
+        --font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        --font-size: 11px;
+        --input-font-size: 11px;
+        --background-color: #121214;
+        --widget-color: #1c1c1f;
+        --hover-color: #242428;
+        --focus-color: #2c2c31;
+        --text-color: #d8d6cf;
+        --title-background-color: #0e0e10;
+        --title-text-color: #e8e6df;
+        --number-color: #9fd0b5;
+        --string-color: #d8c48a;
+        --padding: 5px;
+        --spacing: 5px;
+        --widget-height: 22px;
+        --folder-indent: 8px;
+        --scrollbar-width: 4px;
+      }
+      .lil-gui.root { top: 16px; right: 16px; border-radius: 6px; overflow: hidden; }
+      .lil-gui.root > .title { letter-spacing: 0.08em; text-transform: uppercase; }
+      #loading {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        background: #0b0b0c; color: var(--dim); font-size: 12px; letter-spacing: 0.2em;
+        text-transform: uppercase; transition: opacity 0.6s ease; z-index: 10;
+      }
+      #loading.hidden { opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading">Booting pet</div>
+    <div id="inspect"><div class="t"></div><div class="b"></div></div>
+    <div class="hud">
+      <div>
+        <div class="title" id="hud-title">Career Pet</div>
+        <div class="keys">
+          <span><kbd>A</kbd> move</span>
+          <span><kbd>B</kbd> select</span>
+          <span><kbd>C</kbd> back</span>
+          <span><kbd>T</kbd> shell</span>
+          <span><kbd>G</kbd> controls</span>
+          <span><kbd>I</kbd> inspect</span>
+          <span>hold <kbd>B</kbd> repeat</span>
+          <span>hold <kbd>C</kbd> clock</span>
+          <span><kbd>A</kbd>+<kbd>C</kbd> mute</span>
+          <span>click screen to poke</span>
+          <span>drag the chain</span>
+        </div>
+      </div>
+      <div class="credit" id="hud-credit"></div>
+      <div class="actions">
+        <button id="btn-inspect">Inspect</button>
+        <button id="btn-controls">Controls</button>
+        <button id="btn-theme">Shell</button>
+        <button id="btn-mute">Sound on</button>
+        <button id="btn-reset">Reset pet</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
